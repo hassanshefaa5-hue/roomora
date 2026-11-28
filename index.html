@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>روموورا — Room Revive AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf5ec;--card:#fff;--tx:#2b2118;--mu:#7a6a5a;--ac:#c8553d;--ac2:#e9a23b;--gr:#5b7c66;--bd:#ecdfcd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1612;--card:#271f19;--tx:#f6ebdc;--mu:#b9a792;--bd:#3a2e25}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Cairo,Tahoma,sans-serif;line-height:1.7}
+nav{display:flex;align-items:center;gap:14px;padding:12px 18px;flex-wrap:wrap;border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
+.logo{font-weight:900;font-size:22px;color:var(--ac);text-decoration:none;margin-inline-end:auto}
+nav a{color:var(--tx);text-decoration:none;font-weight:700;font-size:15px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:99px;padding:10px 22px;font:700 15px Cairo,sans-serif;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.o{background:none;color:var(--ac);border:2px solid var(--ac)}
+section.pg{display:none;max-width:980px;margin:auto;padding:28px 18px 90px}section.pg.on{display:block}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.25;margin:.2em 0;font-weight:900}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+.mu{color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:20px;box-shadow:0 8px 24px rgba(120,70,30,.08)}
+.card b{font-size:34px;display:block}
+form.card{max-width:400px;margin:20px auto}
+input,select{width:100%;padding:12px 14px;margin:6px 0 12px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:16px Cairo,sans-serif}
+.cmp{position:relative;border-radius:22px;overflow:hidden;margin-top:16px;aspect-ratio:4/3;background:#000;direction:ltr}
+.cmp img,.cmp .af{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .af{clip-path:inset(0 0 0 50%);direction:ltr}
+.cmp input{position:absolute;inset:auto 5% 10px;width:90%;z-index:3}
+.tag{position:absolute;top:10px;background:#000a;color:#fff;border-radius:99px;padding:2px 12px;font-size:13px;z-index:2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 16px;font:700 14px Cairo,sans-serif;cursor:pointer}
+.chip.on{border-color:var(--ac);color:var(--ac)}
+#bot{position:fixed;inset-inline-start:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9}
+#fab{width:60px;height:60px;border-radius:50%;border:0;background:var(--ac);color:#fff;font-size:28px;cursor:pointer;box-shadow:0 6px 20px #0004}
+#box{display:none;width:min(340px,calc(100vw - 32px));height:420px;background:var(--card);border:1px solid var(--bd);border-radius:22px;flex-direction:column;overflow:hidden;margin-bottom:10px;box-shadow:0 10px 30px #0004}
+#box.on{display:flex}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{padding:8px 12px;border-radius:16px;max-width:85%;font-size:14px}
+.m.b{background:var(--bd);align-self:flex-start}.m.u{background:var(--ac);color:#fff;align-self:flex-end}
+#bh{background:var(--ac);color:#fff;padding:10px 14px;font-weight:700;display:flex;justify-content:space-between}
+#bh button{background:none;border:0;color:#fff;cursor:pointer;font-size:18px}
+#bf{display:flex;gap:6px;padding:8px;border-top:1px solid var(--bd)}#bf input{margin:0}
+#intro{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;z-index:20;padding:18px}
+#intro.on{display:flex}#intro .card{max-width:420px;text-align:center}
+.av{font-size:64px;animation:b 1.2s infinite alternate}.talk .av{animation-duration:.4s}
+@keyframes b{to{transform:translateY(-8px) scale(1.06)}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#home">🛋️ روموورا</a>
+ <a href="#home">الرئيسية</a><a href="#studio">الاستوديو</a><a href="#about">إزاي بيشتغل</a>
+ <a id="authlink" class="btn o" href="#login">دخول</a>
+</nav>
+
+<section class="pg" id="home">
+ <div class="hero">
+  <div>
+   <p class="mu">Room Revive AI</p>
+   <h1>أوضتك الفاضية <span>تتحيا من جديد</span></h1>
+   <p class="mu">صوّر الأوضة، والذكاء الاصطناعي يحلّلها ويقترحلك ديكور جديد، وبعدين يشرحلك التصميم بصوته.</p>
+   <p><a class="btn" href="#studio">جرّب دلوقتي</a> <button class="btn o" onclick="intro()">🎙️ اسمع التعريف</button></p>
+  </div>
+  <svg viewBox="0 0 400 300" style="width:100%;border-radius:26px">
+   <rect width="400" height="300" fill="#f1dcc0"/><rect y="220" width="400" height="80" fill="#c99a6b"/>
+   <rect x="250" y="40" width="110" height="130" rx="8" fill="#a9d4e8"/><path d="M305 40v130M250 105h110" stroke="#fff" stroke-width="5"/>
+   <rect x="40" y="150" width="190" height="80" rx="22" fill="#c8553d"/><rect x="40" y="120" width="190" height="50" rx="22" fill="#d9705a"/>
+   <rect x="270" y="190" width="90" height="12" rx="6" fill="#7a5233"/><rect x="285" y="200" width="8" height="35" fill="#7a5233"/><rect x="340" y="200" width="8" height="35" fill="#7a5233"/>
+   <circle cx="150" cy="70" r="26" fill="#e9a23b"/><path d="M150 96v22" stroke="#7a5233" stroke-width="4"/>
+   <rect x="300" y="150" width="14" height="40" rx="5" fill="#5b7c66"/><circle cx="307" cy="140" r="18" fill="#5b7c66"/>
+  </svg>
+ </div>
+ <div class="grid">
+  <div class="card"><b>📸</b>صوّر أوضتك<p class="mu">أي أوضة فاضية أو محتاجة تغيير.</p></div>
+  <div class="card"><b>🧠</b>تحليل ذكي<p class="mu">الإضاءة والمساحة والألوان.</p></div>
+  <div class="card"><b>🎨</b>تصميم جديد<p class="mu">اختار ستايل وشوف الأوضة قبل وبعد.</p></div>
+  <div class="card"><b>🔊</b>شرح بالصوت<p class="mu">بالعامية المصرية وبكل بساطة.</p></div>
+ </div>
+</section>
+
+<section class="pg" id="studio">
+ <h1 style="font-size:34px">استوديو <span>التصميم</span></h1>
+ <div class="card">
+  <input type="file" id="file" accept="image/*">
+  <select id="room"><option>أوضة معيشة</option><option>أوضة نوم</option><option>أوضة سفرة</option><option>أوضة مكتب</option><option>أوضة أطفال</option></select><div class="chips" id="styles"></div>
+  <button class="btn" onclick="analyze2()">حلّل وصمّم ✨</button>
+  <p class="mu" id="stat"></p>
+ </div>
+ <div id="res" style="display:none">
+  <div class="cmp" id="cmp"><img id="bef"><div class="af" id="aft"><img id="aimg"></div><span class="tag" style="left:10px">قبل</span><span class="tag" style="right:10px">بعد</span><input type="range" min="0" max="100" value="50" id="rng"></div>
+  <div class="card" style="margin-top:14px"><h3 id="rt"></h3><ul id="rl"></ul><h4>الأثاث المقترح لأوضتك</h4><div id="fl" class="grid"></div><br><button class="btn" onclick="sayRes()">🔊 اسمع الشرح</button></div>
+ </div>
+</section>
+
+<section class="pg" id="about">
+ <h1 style="font-size:34px">إزاي <span>بيشتغل؟</span></h1>
+ <div class="grid">
+  <div class="card"><b>١</b>تسجّل وتدخل حسابك.</div>
+  <div class="card"><b>٢</b>ترفع صورة الأوضة في الاستوديو.</div>
+  <div class="card"><b>٣</b>تختار الستايل اللي بتحبه.</div>
+  <div class="card"><b>٤</b>تشوف قبل وبعد، وتسمع شرح التصميم.</div>
+ </div>
+ <p class="mu">اسأل المساعد الصوتي (الزرار اللي تحت) عن أي حاجة في الموقع.</p>
+</section>
+
+<section class="pg" id="login">
+ <form class="card" onsubmit="return auth(event,'login')"><h2>أهلاً بيك تاني 👋</h2>
+  <input type="email" id="le" placeholder="الإيميل" required><input type="password" id="lp" placeholder="الباسورد" required>
+  <button class="btn" style="width:100%">دخول</button><p class="mu">مالكش حساب؟ <a href="#signup">سجّل</a></p><p id="lerr" style="color:var(--ac)"></p></form>
+</section>
+<section class="pg" id="signup">
+ <form class="card" onsubmit="return auth(event,'signup')"><h2>اعمل حسابك ✨</h2>
+  <input id="sn" placeholder="الاسم" required><input type="email" id="se" placeholder="الإيميل" required><input type="password" id="sp" placeholder="الباسورد (٦ حروف على الأقل)" minlength="6" required>
+  <button class="btn" style="width:100%">تسجيل</button><p class="mu">عندك حساب؟ <a href="#login">ادخل</a></p></form>
+</section>
+
+<div id="intro"><div class="card" id="ic"><div class="av">🤖</div><h2>أنا روموي!</h2><p class="mu" id="it">مساعدك الصوتي. دوس ابدأ وأنا أعرّفك بروموورا.</p><button class="btn" onclick="playIntro()">▶ ابدأ</button> <button class="btn o" onclick="closeIntro()">تخطّي</button></div></div>
+
+<div id="bot">
+ <div id="box"><div id="bh"><span>🤖 روموي</span><span><button id="mute" onclick="toggleMute()">🔊</button><button onclick="tog()">✕</button></span></div>
+  <div id="msgs"></div>
+  <div class="chips" style="padding:0 8px"><button class="chip" onclick="ask('المشروع بيعمل إيه؟')">بيعمل إيه؟</button><button class="chip" onclick="ask('أبدأ إزاي؟')">أبدأ إزاي؟</button><button class="chip" onclick="ask('الستايلات')">الستايلات</button></div>
+  <form id="bf" onsubmit="return send(event)"><input id="bi" placeholder="اكتب سؤالك…"><button class="btn">إرسال</button></form></div>
+ <button id="fab" onclick="tog()">💬</button>
+</div>
+
+<script>
+var muted=false,cur='modern',user=null,last='';
+var ST={modern:{n:'مودرن',f:'contrast(1.05) saturate(.8) brightness(1.08)',c:'rgba(120,150,190,.18)',t:['حيطان فاتحة بلون رمادي دافي','كنبة بسيطة بخطوط مستقيمة','إضاءة LED مخفية']},
+cozy:{n:'دافي',f:'sepia(.45) saturate(1.3) brightness(1.02)',c:'rgba(230,150,60,.25)',t:['ألوان ترابية وبيج','سجادة سميكة وكوشنات','أباجورة بإضاءة صفرا']},
+boho:{n:'بوهو',f:'saturate(1.5) hue-rotate(-12deg)',c:'rgba(200,85,61,.22)',t:['نباتات وسلال خوص','أقمشة بنقشات ملونة','ورق حيطان بنقشة']},
+minimal:{n:'مينيمال',f:'grayscale(.5) brightness(1.15)',c:'rgba(255,255,255,.3)',t:['لون واحد أبيض أو كريمي','أثاث قليل وعملي','مساحة فاضية تريّح العين']}};
+var KB=[[/(بيعمل|مشروع|روموورا|ايه|إيه|يعني)/,'روموورا بتحوّل صورة أوضتك لتصميم جديد. بتصوّر الأوضة، والذكاء الاصطناعي بيحلّلها ويقترحلك ديكور، وبتشوف قبل وبعد وتسمع الشرح بصوتي.'],
+[/(ابدأ|ابدا|استخدم|إزاي|ازاي)/,'سجّل حساب من صفحة التسجيل، وادخل الاستوديو، وارفع صورة الأوضة، واختار ستايل، واضغط حلّل وصمّم.'],
+[/(ستايل|ستايلات|تصميم)/,'عندنا أربع ستايلات: مودرن، دافي، بوهو، ومينيمال. اختار اللي يعجبك في الاستوديو.'],
+[/(حساب|دخول|تسجيل|لوجين)/,'من زرار دخول فوق تقدر تسجّل حساب جديد أو تدخل بحسابك.'],
+[/(صوت|بتتكلم|شرح)/,'بعد التحليل دوس اسمع الشرح وأنا هقولك التصميم بالعامية المصرية. وتقدر تكتم صوتي بزرار السماعة.'],
+[/(سعر|بكام|فلوس)/,'النسخة التجريبية مجانية دلوقتي.']];
+function $(i){return document.getElementById(i)}
+function say(t,el){if(muted||!window.speechSynthesis)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(fix(t));u.lang='ar-EG';u.rate=.88;var v=pick();if(v)u.voice=v;if(el){el.classList.add('talk');u.onend=function(){el.classList.remove('talk')}}speechSynthesis.speak(u)}
+function route(){var h=(location.hash||'#home').slice(1);if(!$(h))h='home';document.querySelectorAll('.pg').forEach(function(s){s.classList.toggle('on',s.id==h)});scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+function getU(){try{return JSON.parse(localStorage.getItem('rr_cur')||'null')}catch(e){return null}}
+function setNav(){user=getU();var a=$('authlink');if(user){a.textContent='أهلاً '+user.name+' (خروج)';a.href='#home';a.onclick=function(){try{localStorage.removeItem('rr_cur')}catch(e){}setNav()}}else{a.textContent='دخول';a.href='#login';a.onclick=null}}
+function auth(e,k){e.preventDefault();var us={};try{us=JSON.parse(localStorage.getItem('rr_users')||'{}')}catch(x){}
+ if(k=='signup'){var em=$('se').value;us[em]={name:$('sn').value,p:$('sp').value};try{localStorage.setItem('rr_users',JSON.stringify(us));localStorage.setItem('rr_cur',JSON.stringify({name:$('sn').value}))}catch(x){}location.hash='#studio'}
+ else{var u=us[$('le').value];if(!u||u.p!=$('lp').value){$('lerr').textContent='الإيميل أو الباسورد غلط، أو لازم تسجّل الأول.';return false}try{localStorage.setItem('rr_cur',JSON.stringify({name:u.name}))}catch(x){}location.hash='#studio'}
+ setNav();return false}
+setNav();
+$('styles').innerHTML=Object.keys(ST).map(function(k){return '<button class="chip'+(k==cur?' on':'')+'" data-k="'+k+'">'+ST[k].n+'</button>'}).join('');
+$('styles').onclick=function(e){var k=e.target.dataset.k;if(!k)return;cur=k;[].forEach.call($('styles').children,function(c){c.classList.toggle('on',c.dataset.k==k)})};
+$('rng').oninput=function(){$('aft').style.clipPath='inset(0 0 0 '+this.value+'%)'};
+function pick(){var vs=speechSynthesis.getVoices(),a=vs.filter(function(x){return x.lang&&x.lang.replace('_','-').toLowerCase()=='ar-eg'});if(!a.length)a=vs.filter(function(x){return /egypt|مصر|hoda|shakir|salma/i.test(x.name)});if(!a.length)a=vs.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf('ar')==0});return a[0]||null}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}
+function fix(t){return t.replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,'').replace(/روموورا/g,'رُومُورَا').replace(/روموي/g,'رُومُوِي').replace(/الذكاء الاصطناعي/g,'الذَّكَاءِ الاصْطِنَاعِي').replace(/[،,]/g,'،  ').replace(/\./g,'.  ')}
+function sayRes(){say(last,null)}
+function shrink(f){return new Promise(function(ok,no){var i=new Image();i.onload=function(){var r=Math.min(1,1024/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);c.toBlob(function(b){b?ok(b):no(new Error('مقدرتش أجهّز الصورة.'))},'image/jpeg',.85)};i.onerror=function(){no(new Error('مقدرتش أقرا الصورة. جرّب JPG أو PNG.'))};i.src=URL.createObjectURL(f)})}
+function tog(){$('box').classList.toggle('on');if(!$('msgs').children.length)add('b','أهلاً! أنا روموي، اسألني عن أي حاجة في روموورا.')}
+function add(c,t){var d=document.createElement('div');d.className='m '+c;d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e5}
+function ask(q){add('u',q);var r='ماعرفتش قصدك بالظبط. جرّب تسألني: المشروع بيعمل إيه، أو أبدأ إزاي، أو الستايلات.';for(var i=0;i<KB.length;i++)if(KB[i][0].test(q)){r=KB[i][1];break}setTimeout(function(){add('b',r);say(r)},400)}
+function send(e){e.preventDefault();var v=$('bi').value.trim();if(v){$('bi').value='';ask(v)}return false}
+function toggleMute(){muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted&&window.speechSynthesis)speechSynthesis.cancel()}
+var INTRO='أهلاً بيك في روموورا! أنا روموي. روموورا بتخلّي أوضتك الفاضية تتحيا من جديد. بتصوّر الأوضة، والذكاء الاصطناعي بيحلّلها ويقترحلك تصميم جديد، وبتشوف الأوضة قبل وبعد، وأنا بشرحلك كل حاجة بصوتي. سجّل حساب وجرّب الاستوديو!';
+function intro(){$('intro').classList.add('on')}
+function playIntro(){say(INTRO,$('ic'));$('it').textContent=INTRO}
+function closeIntro(){$('intro').classList.remove('on');if(window.speechSynthesis)speechSynthesis.cancel();try{localStorage.setItem('rr_seen','1')}catch(e){}}
+try{if(!localStorage.getItem('rr_seen'))intro()}catch(e){intro()}
+
+var busy=false;
+async function analyze2(){
+ var f=$('file').files[0];
+ if(!f){$('stat').textContent='ارفع صورة الأوضة الأول 📸';return}
+ if(!getU()){$('stat').innerHTML='سجّل دخول الأول من <a href="#login">هنا</a>';return}
+ if(busy)return;busy=true;var btn=document.querySelector('#studio button.btn');btn.disabled=true;
+ $('stat').textContent='بصمّم أوضتك بصورة حقيقية… ممكن ياخد حوالي دقيقة ⏳';
+ try{
+  var b=await shrink(f);
+  var d=await new Promise(function(r){var fr=new FileReader();fr.onload=function(){r(fr.result)};fr.readAsDataURL(b)});
+  var r=await fetch('/api/redesign',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:d,style:ST[cur].n,room:$('room').value})});
+  var t=await r.text(),j={};try{j=JSON.parse(t)}catch(x){}
+  if(!r.ok||!j.url)throw new Error(j.error||(r.status==504?'الطلب أخد وقت أطول من المسموح. جرّب صورة أصغر أو حاول تاني.':'السيرفر رجّع خطأ ('+r.status+').'));
+  var s=ST[cur];$('bef').src=d;$('aimg').style.filter='none';$('aimg').style.boxShadow='none';$('aft').style.background='none';$('aimg').src=j.url;
+  $('rt').textContent='ستايل '+s.n;$('rl').innerHTML=s.t.map(function(x){return '<li>'+x+'</li>'}).join('');$('fl').innerHTML='';
+  last='ده تصميم أوضتك بستايل '+s.n+'. '+s.t.join('، ')+'.';$('res').style.display='block';$('rng').value=50;$('aft').style.clipPath='inset(0 0 0 50%)';$('stat').textContent='تمّ! اسحب الشريط تشوف قبل وبعد';sayRes()
+ }catch(e){$('stat').textContent='حصلت مشكلة: '+((e&&e.message)||'حاول تاني')}
+ finally{busy=false;btn.disabled=false}
+}
+</script>
+</body>
+</html>
